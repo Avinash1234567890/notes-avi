@@ -4,19 +4,20 @@
   justify-content: space-between;
   padding: 1rem 1.5rem;
   margin-bottom: 0.75rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, var(--theme-secondary, rgba(248, 249, 250, 0.95)) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.2));
+  border-left: 4px solid var(--theme-primary, #3498db);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px var(--theme-shadow, rgba(0, 0, 0, 0.1));
   transition: all 0.2s ease;
 }
 
 .note-list-item:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 12px var(--theme-shadow, rgba(0, 0, 0, 0.15));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, var(--theme-secondary, rgba(248, 249, 250, 0.98)) 100%);
 }
 
 .note-list-content {
@@ -42,13 +43,13 @@
 }
 
 .folder-badge-list {
-  background-color: #e8f4fd;
-  color: #2980b9;
+  background-color: var(--theme-secondary, #e8f4fd);
+  color: var(--theme-primary, #2980b9);
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.25rem 0.5rem;
   border-radius: 12px;
-  border: 1px solid #d4e9f7;
+  border: 1px solid var(--theme-border, #d4e9f7);
 }
 
 .note-list-date {
@@ -90,11 +91,11 @@
 }
 
 .edit-btn-list {
-  background-color: #3498db;
+  background-color: var(--theme-primary, #3498db);
 }
 
 .edit-btn-list:hover {
-  background-color: #2980b9;
+  background-color: var(--theme-accent, #2980b9);
 }
 
 .delete-btn-list {

@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styles/notelist.css';
+import { getFolderTheme } from '../utils/themes';
 
 const NoteList = ({ title, text, folder, createdAt, updatedAt, onEdit, onDelete }) => {
   const formatDate = (dateString) => {
@@ -11,8 +12,19 @@ const NoteList = ({ title, text, folder, createdAt, updatedAt, onEdit, onDelete 
     });
   };
 
+  const theme = getFolderTheme(folder);
+
+  const listStyle = {
+    '--theme-primary': theme.primary,
+    '--theme-secondary': theme.secondary,
+    '--theme-accent': theme.accent,
+    '--theme-border': theme.border,
+    '--theme-gradient': theme.gradient,
+    '--theme-shadow': theme.shadow
+  };
+
   return (
-    <div className="note-list-item">
+    <div className="note-list-item" style={listStyle}>
       <div className="note-list-content">
         <div className="note-list-title">{title || 'Untitled Note'}</div>
         <div className="note-list-folder">

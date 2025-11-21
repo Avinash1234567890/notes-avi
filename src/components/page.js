@@ -3,7 +3,7 @@ import NoteCard from './notecard';
 import NoteList from './notelist';
 import '../styles/page.css';
 
-const Page = ({ viewMode, searchQuery }) => {
+const Page = ({ viewMode, searchQuery, selectedFolder }) => {
   const [notes, setNotes] = useState([
     {
       id: 1,
@@ -40,20 +40,58 @@ const Page = ({ viewMode, searchQuery }) => {
     setNotes(notes.filter(note => note.id !== id));
   };
 
-  // Filter notes based on search query
-  const filteredNotes = notes.filter(note =>
-    note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    note.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    note.folder.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Filter notes based on search query and selected folder
+  const filteredNotes = notes.filter(note => {
+    // First filter by folder if one is selected
+    if (selectedFolder && note.folder !== selectedFolder) {
+      return false;
+    }
+    
+    // Then filter by search query
+    if (!searchQuery.trim()) return true; // Show all notes if search is empty
+    
+    const query = searchQuery.toLowerCase().trim();
+    return (
+      note.title.toLowerCase().includes(query) ||
+      note.text.toLowerCase().includes(query) ||
+      note.folder.toLowerCase().includes(query)
+    );
+  });
 
-  if (filteredNotes.length === 0) {
+  // Sort filtered notes to show most relevant first
+  const sortedNotes = filteredNotes.sort((a, b) => {
+    if (!searchQuery.trim()) {
+      // If no search query, sort by most recently updated
+      return new Date(b.updatedAt) - new Date(a.updatedAt);
+    }
+    
+    const query = searchQuery.toLowerCase().trim();
+    
+    // Prioritize title matches over content matches
+    const aInTitle = a.title.toLowerCase().includes(query);
+    const bInTitle = b.title.toLowerCase().includes(query);
+    
+    if (aInTitle && !bInTitle) return -1;
+    if (!aInTitle && bInTitle) return 1;
+    
+    // If both or neither have title matches, sort by update date
+    return new Date(b.updatedAt) - new Date(a.updatedAt);
+  });
+
+  if (sortedNotes.length === 0) {
     return (
       <div className="page">
         <div className="page-container">
           <div className="empty-state">
             <h2>No notes found</h2>
-            <p>{searchQuery ? 'Try adjusting your search terms.' : 'Click "New Note" to create your first note!'}</p>
+            <p>
+              {selectedFolder 
+                ? `No notes found in "${selectedFolder}" folder.` 
+                : searchQuery 
+                  ? 'Try adjusting your search terms.' 
+                  : 'Click "New Note" to create your first note!'
+              }
+            </p>
           </div>
         </div>
       </div>
@@ -64,7 +102,7 @@ const Page = ({ viewMode, searchQuery }) => {
     <div className="page">
       <div className="page-container">
         <div className={`notes-container ${viewMode === 'list' ? 'list-view' : 'card-view'}`}>
-          {filteredNotes.map(note => (
+          {sortedNotes.map(note => (
             viewMode === 'card' ? (
               <NoteCard
                 key={note.id}

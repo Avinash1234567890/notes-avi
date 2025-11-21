@@ -21,11 +21,25 @@
   gap: 2rem;
 }
 
+.navbar-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
 .navbar-title {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
-  flex-shrink: 0;
+}
+
+.selected-folder-indicator {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
 }
 
 .navbar-center {
@@ -43,7 +57,7 @@
 
 .search-input {
   width: 100%;
-  padding: 0.75rem 3rem 0.75rem 1rem;
+  padding: 0.75rem 4rem 0.75rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 25px;
   background: rgba(255, 255, 255, 0.1);
@@ -83,6 +97,152 @@
 
 .search-btn:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+.clear-btn {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.clear-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 1);
+}
+
+.clear-icon {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Folder dropdown styles */
+.folder-container {
+  position: relative;
+}
+
+.icon-btn.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.folder-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  min-width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.folder-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  gap: 0.5rem;
+}
+
+.folder-item:hover:not(.disabled) {
+  background: rgba(52, 152, 219, 0.1);
+}
+
+.folder-item.new-folder {
+  font-weight: 600;
+  color: #3498db;
+}
+
+.folder-item.new-folder:hover {
+  background: rgba(52, 152, 219, 0.15);
+}
+
+.folder-item.selected {
+  background: rgba(52, 152, 219, 0.2);
+  font-weight: 500;
+}
+
+.folder-item.disabled {
+  color: #7f8c8d;
+  cursor: default;
+  font-style: italic;
+}
+
+.folder-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.folder-item.new-folder .folder-icon {
+  font-weight: bold;
+  color: #3498db;
+}
+
+.folder-svg-icon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
+}
+
+
+
+.folder-item.selected {
+  background: var(--folder-bg, rgba(52, 152, 219, 0.2));
+  border-left: 3px solid var(--folder-color, #3498db);
+  color: var(--folder-color, #2c3e50);
+}
+
+.folder-indicator-icon {
+  width: 12px;
+  height: 12px;
+  margin-right: 0.25rem;
+  filter: brightness(0) invert(1);
+}
+
+.selected-indicator {
+  margin-left: auto;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.folder-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0.25rem 0;
+}
+
+.themed-folder-icon {
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.folder-item:hover .themed-folder-icon {
+  transform: scale(1.1);
+  filter: brightness(1.2) !important;
+}
+
+.folder-item.selected .themed-folder-icon {
+  transform: scale(1.05);
 }
 
 .navbar-actions {

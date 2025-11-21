@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styles/notecard.css';
+import { getFolderTheme } from '../utils/themes';
 
 const NoteCard = ({ title, text, folder, createdAt, updatedAt, onEdit, onDelete }) => {
   const formatDate = (dateString) => {
@@ -13,8 +14,19 @@ const NoteCard = ({ title, text, folder, createdAt, updatedAt, onEdit, onDelete 
     });
   };
 
+  const theme = getFolderTheme(folder);
+
+  const cardStyle = {
+    '--theme-primary': theme.primary,
+    '--theme-secondary': theme.secondary,
+    '--theme-accent': theme.accent,
+    '--theme-border': theme.border,
+    '--theme-gradient': theme.gradient,
+    '--theme-shadow': theme.shadow
+  };
+
   return (
-    <div className="notecard">
+    <div className="notecard" style={cardStyle}>
       <div className="notecard-header">
         <div className="notecard-title-section">
           <h3 className="notecard-title">{title || 'Untitled Note'}</h3>
