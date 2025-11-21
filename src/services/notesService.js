@@ -92,5 +92,75 @@ export const notesService = {
       console.error('Error fetching notes by folder:', error)
       throw error
     }
+  },
+
+  // --- Folder Operations ---
+
+  async getAllFolders() {
+    try {
+      const { data, error } = await supabase
+        .from('folders')
+        .select('*')
+        .order('name', { ascending: true });
+      if (error) throw error;
+      return data || [];
+    } catch (error) {
+      console.error('Error fetching folders:', error);
+      throw error;
+    }
+  },
+
+  async createFolder(folderData) {
+    try {
+      const { data, error } = await supabase
+        .from('folders')
+        .insert([folderData])
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
+    } catch (error) {
+      console.error('Error creating folder:', error);
+      throw error;
+    }
+  },
+
+  async updateFolder(id, folderData) {
+    try {
+      const { data, error } = await supabase
+        .from('folders')
+        .update(folderData)
+        .eq('id', id)
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
+    } catch (error) {
+      console.error('Error updating folder:', error);
+      throw error;
+    }
+  },
+
+  async deleteFolder(id, folderName) {
+    try {
+      // 1. Update all notes in this folder to 'General'
+      const { error: updateError } = await supabase
+        .from('notes')
+        .update({ folder: 'General' })
+        .eq('folder', folderName);
+      if (updateError) throw updateError;
+
+      // 2. Delete the folder itself
+      const { error: deleteError } = await supabase
+        .from('folders')
+        .delete()
+        .eq('id', id);
+      if (deleteError) throw deleteError;
+
+      return true;
+    } catch (error) {
+      console.error('Error deleting folder:', error);
+      throw error;
+    }
   }
-}
+};

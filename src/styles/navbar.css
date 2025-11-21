@@ -155,17 +155,24 @@
 
 .folder-item {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 0.75rem 1rem;
+  padding: 0.6rem 1rem;
   cursor: pointer;
-  color: #2c3e50;
-  font-size: 0.9rem;
-  transition: background-color 0.2s ease;
-  gap: 0.5rem;
+  transition: background-color 0.2s;
+  border-left: 3px solid transparent;
 }
 
-.folder-item:hover:not(.disabled) {
-  background: rgba(52, 152, 219, 0.1);
+.folder-item-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.folder-item:hover {
+  background-color: var(--folder-bg, #f0f0f0);
+  border-left-color: var(--folder-color, #ccc);
 }
 
 .folder-item.new-folder {
@@ -173,19 +180,64 @@
   color: #3498db;
 }
 
+.folder-item.new-folder .folder-svg-icon {
+  /* This filter converts black to #3498db */
+  filter: brightness(0) saturate(100%) invert(59%) sepia(93%) saturate(1453%) hue-rotate(180deg) brightness(92%) contrast(86%);
+}
+
+.new-folder-plus {
+  font-size: 20px;
+  font-weight: bold;
+  color: #3498db;
+  padding: 0 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.folder-item.new-folder:hover .new-folder-plus {
+  transform: scale(1.2);
+}
+
 .folder-item.new-folder:hover {
   background: rgba(52, 152, 219, 0.15);
 }
 
 .folder-item.selected {
-  background: rgba(52, 152, 219, 0.2);
-  font-weight: 500;
+  background-color: var(--folder-bg, #e0e0e0);
+  font-weight: 600;
 }
 
-.folder-item.disabled {
-  color: #7f8c8d;
-  cursor: default;
-  font-style: italic;
+.edit-folder-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.folder-item:hover .edit-folder-btn {
+  opacity: 0.6;
+}
+
+.edit-folder-btn:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.edit-folder-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.folder-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .folder-icon {

@@ -4,52 +4,9 @@ import NoteList from './notelist';
 import EditModal from './EditModal';
 import '../styles/page.css';
 
-const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) => {
-  const [notes, setNotes] = useState([
-    {
-      id: 1,
-      title: 'Welcome to Notes App',
-      text: 'This is your first note! Click "New Note" to create more. You can organize your notes into folders and track when they were created and last updated.',
-      folder: 'Getting Started',
-      createdAt: new Date('2024-11-21T10:00:00').toISOString(),
-      updatedAt: new Date('2024-11-21T10:00:00').toISOString()
-    },
-    {
-      id: 2,
-      title: 'Sample Note',
-      text: 'You can edit or delete this note using the buttons in the top right corner. Notes automatically track creation and modification times.',
-      folder: 'Examples',
-      createdAt: new Date('2024-11-21T09:30:00').toISOString(),
-      updatedAt: new Date('2024-11-21T11:15:00').toISOString()
-    },
-    {
-      id: 3,
-      title: 'Project Ideas',
-      text: 'Brainstorming session for new features: dark mode, search functionality, export options, and collaborative editing.',
-      folder: 'Work',
-      createdAt: new Date('2024-11-20T14:20:00').toISOString(),
-      updatedAt: new Date('2024-11-21T08:45:00').toISOString()
-    }
-  ]);
-
+const Page = ({ notes, viewMode, searchQuery, selectedFolder, folders, onUpdateNote, onDeleteNote }) => {
   const [editingNote, setEditingNote] = useState(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-
-  // Handle create note request from parent
-  useEffect(() => {
-    if (onCreateNote) {
-      const newNote = {
-        id: Date.now(),
-        title: '',
-        text: '',
-        folder: selectedFolder || 'General',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-      setEditingNote(newNote);
-      setIsEditModalOpen(true);
-    }
-  }, [onCreateNote, selectedFolder]);
 
   const handleEdit = (id) => {
     const noteToEdit = notes.find(note => note.id === id);
@@ -59,18 +16,19 @@ const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) 
     }
   };
 
-  const handleSaveEdit = (updatedNote) => {
-    if (notes.find(note => note.id === updatedNote.id)) {
-      // Update existing note
-      setNotes(notes.map(note => 
-        note.id === updatedNote.id ? updatedNote : note
-      ));
-    } else {
-      // Add new note
-      setNotes(prevNotes => [...prevNotes, updatedNote]);
+  const handleSaveEdit = async (updatedNote) => {
+    try {
+      // The EditModal now only handles updates
+      if (updatedNote.id) {
+        await onUpdateNote(updatedNote.id, updatedNote);
+      }
+    } catch (error) {
+      console.error('Error saving note:', error);
+      // You could add error handling UI here
+    } finally {
+      setEditingNote(null);
+      setIsEditModalOpen(false);
     }
-    setEditingNote(null);
-    setIsEditModalOpen(false);
   };
 
   const handleCloseEdit = () => {
@@ -78,8 +36,13 @@ const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) 
     setIsEditModalOpen(false);
   };
 
-  const handleDelete = (id) => {
-    setNotes(notes.filter(note => note.id !== id));
+  const handleDelete = async (id) => {
+    try {
+      await onDeleteNote(id);
+    } catch (error) {
+      console.error('Error deleting note:', error);
+      // You could add error handling UI here
+    }
   };
 
   // Filter notes based on search query and selected folder
@@ -94,9 +57,9 @@ const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) 
     
     const query = searchQuery.toLowerCase().trim();
     return (
-      note.title.toLowerCase().includes(query) ||
-      note.text.toLowerCase().includes(query) ||
-      note.folder.toLowerCase().includes(query)
+      (note.title || '').toLowerCase().includes(query) ||
+      (note.content || '').toLowerCase().includes(query) ||
+      (note.folder || '').toLowerCase().includes(query)
     );
   });
 
@@ -104,20 +67,20 @@ const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) 
   const sortedNotes = filteredNotes.sort((a, b) => {
     if (!searchQuery.trim()) {
       // If no search query, sort by most recently updated
-      return new Date(b.updatedAt) - new Date(a.updatedAt);
+      return new Date(b.updated_at) - new Date(a.updated_at);
     }
     
     const query = searchQuery.toLowerCase().trim();
     
     // Prioritize title matches over content matches
-    const aInTitle = a.title.toLowerCase().includes(query);
-    const bInTitle = b.title.toLowerCase().includes(query);
+    const aInTitle = (a.title || '').toLowerCase().includes(query);
+    const bInTitle = (b.title || '').toLowerCase().includes(query);
     
     if (aInTitle && !bInTitle) return -1;
     if (!aInTitle && bInTitle) return 1;
     
     // If both or neither have title matches, sort by update date
-    return new Date(b.updatedAt) - new Date(a.updatedAt);
+    return new Date(b.updated_at) - new Date(a.updated_at);
   });
 
   if (sortedNotes.length === 0) {
@@ -149,10 +112,10 @@ const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) 
               <NoteCard
                 key={note.id}
                 title={note.title}
-                text={note.text}
+                text={note.content}
                 folder={note.folder}
-                createdAt={note.createdAt}
-                updatedAt={note.updatedAt}
+                createdAt={note.created_at}
+                updatedAt={note.updated_at}
                 onEdit={() => handleEdit(note.id)}
                 onDelete={() => handleDelete(note.id)}
               />
@@ -160,10 +123,10 @@ const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) 
               <NoteList
                 key={note.id}
                 title={note.title}
-                text={note.text}
+                text={note.content}
                 folder={note.folder}
-                createdAt={note.createdAt}
-                updatedAt={note.updatedAt}
+                createdAt={note.created_at}
+                updatedAt={note.updated_at}
                 onEdit={() => handleEdit(note.id)}
                 onDelete={() => handleDelete(note.id)}
               />

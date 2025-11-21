@@ -1,17 +1,17 @@
-.edit-modal-overlay {
+.modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease;
 }
 
 @keyframes fadeIn {
@@ -19,43 +19,39 @@
   to { opacity: 1; }
 }
 
-.edit-modal {
-  background: white;
-  border-radius: 12px;
+.modal-content {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  padding: 2rem;
   width: 90%;
-  max-width: 600px;
-  max-height: 90vh;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  border: 1px solid var(--theme-border, #e0e0e0);
-  overflow: hidden;
-  animation: slideIn 0.3s ease;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  animation: slideIn 0.4s ease-out;
 }
 
 @keyframes slideIn {
-  from { 
-    transform: translateY(-20px) scale(0.95);
-    opacity: 0;
-  }
-  to { 
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
-.edit-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid var(--theme-border, #e0e0e0);
-  background: linear-gradient(135deg, white 0%, var(--theme-secondary, #f8f9fa) 100%);
-}
-
-.edit-modal-header h2 {
-  margin: 0;
-  color: var(--theme-primary, #2c3e50);
+.modal-title-input {
+  background: transparent;
+  border: none;
+  outline: none;
   font-size: 1.5rem;
   font-weight: 600;
+  color: var(--theme-primary, #2c3e50);
+  margin-bottom: 1rem;
+}
+
+.modal-title-input::placeholder {
+  color: #bdc3c7;
 }
 
 .close-btn {
@@ -78,9 +74,9 @@
   color: var(--theme-primary, #2c3e50);
 }
 
-.edit-modal-body {
-  padding: 2rem;
-  max-height: 60vh;
+.modal-body {
+  padding: 1rem 0;
+  flex-grow: 1;
   overflow-y: auto;
 }
 
@@ -94,10 +90,11 @@
 
 .form-group label {
   display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
   margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: var(--theme-primary, #2c3e50);
-  font-size: 0.9rem;
+  text-transform: uppercase;
 }
 
 .form-group input,
@@ -268,6 +265,190 @@
 }
 
 .save-btn:hover {
+  background: var(--theme-accent, #2980b9);
+}
+
+.modal-text-input {
+  flex-grow: 1;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  margin-bottom: 1rem;
+  background-color: #fafafa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-text-input:focus {
+  outline: none;
+  border-color: var(--theme-primary, #3498db);
+  box-shadow: 0 0 0 3px var(--theme-shadow, rgba(52, 152, 219, 0.2));
+}
+
+.modal-header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+.theme-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.theme-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.1);
+}
+
+.theme-swatch.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #3498db;
+}
+
+.delete-folder-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.delete-folder-btn:hover {
+  color: #c0392b;
+  text-decoration: underline;
+}
+
+.modal-folder-selector {
+  margin-bottom: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.modal-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.modal-icon-btn:active {
+  transform: translateY(0);
+}
+
+/* Delete confirmation styles */
+.delete-confirm-label {
+  color: #e74c3c;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.delete-confirm.full-width {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: rgba(231, 76, 60, 0.1);
+  border-radius: 8px;
+}
+
+.delete-confirm .modal-icon-btn {
+  width: 38px;
+  height: 38px;
+}
+
+.delete-confirm .modal-icon-btn:first-of-type {
+  border-color: #95a5a6;
+  background: rgba(149, 165, 166, 0.1);
+}
+
+.delete-confirm .modal-icon-btn:first-of-type:hover {
+  background: rgba(149, 165, 166, 0.2);
+}
+
+.modal-icon-btn.danger,
+.delete-confirm .modal-icon-btn.danger {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.modal-icon-btn.danger:hover,
+.delete-confirm .modal-icon-btn.danger:hover {
+  background: rgba(231, 76, 60, 0.2);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.modal-footer .cancel-btn,
+.modal-footer .save-btn {
+  width: auto;
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.modal-footer .cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.modal-footer .cancel-btn:hover {
+  background: #5a6268;
+}
+
+.modal-footer .save-btn {
+  background: var(--theme-primary, #3498db);
+  color: white;
+}
+
+.modal-footer .save-btn:hover {
   background: var(--theme-accent, #2980b9);
 }
 

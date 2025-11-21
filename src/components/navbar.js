@@ -3,7 +3,7 @@ import '../styles/navbar.css';
 import { getFolderTheme } from '../utils/themes';
 import { getColorFilter } from '../utils/colorFilters';
 
-const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, selectedFolder, setSelectedFolder, onCreateFolder, onCreateNote }) => {
+const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, selectedFolder, setSelectedFolder, onCreateFolder, onCreateNote, onEditFolder }) => {
   const [showFolderDropdown, setShowFolderDropdown] = useState(false);
 
   const handleSearchChange = (e) => {
@@ -11,9 +11,7 @@ const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, s
   };
 
   const handleNewNote = () => {
-    if (onCreateNote) {
-      onCreateNote();
-    }
+    onCreateNote();
   };
 
   const handleFolderClick = () => {
@@ -41,10 +39,7 @@ const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, s
 
   const handleFolderSelect = (folder) => {
     if (folder === 'new-folder') {
-      const newFolderName = prompt('Enter folder name:');
-      if (newFolderName && newFolderName.trim()) {
-        onCreateFolder(newFolderName.trim());
-      }
+      onCreateFolder(); // This will now open the modal via App.js
     } else {
       setSelectedFolder(folder === selectedFolder ? null : folder);
     }
@@ -109,7 +104,11 @@ const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, s
           >
             <img src="/icons/card.svg" alt="Toggle View" className="icon" />
           </button>
-          <button className="icon-btn" onClick={handleNewNote} title="New Note">
+          <button 
+            className="icon-btn" 
+            onClick={handleNewNote} 
+            title="New Note"
+          >
             <img src="/icons/new.svg" alt="New Note" className="icon" />
           </button>
           <div className="folder-container">
@@ -122,12 +121,15 @@ const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, s
             </button>
             {showFolderDropdown && (
               <div className="folder-dropdown">
-                <div 
+                <div
                   className="folder-item new-folder"
                   onClick={() => handleFolderSelect('new-folder')}
                 >
-                  <span className="folder-icon">+</span>
-                  New Folder
+                  <div className="folder-item-main">
+                    <img src="/icons/folder.svg" alt="New Folder" className="folder-svg-icon" />
+                    <span className="folder-name">New Folder</span>
+                  </div>
+                  <span className="new-folder-plus">+</span>
                 </div>
                 <div className="folder-divider"></div>
                 {folders.map(folder => {
@@ -135,23 +137,36 @@ const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, s
                   const iconFilter = getColorFilter(theme.primary);
                   return (
                     <div 
-                      key={folder}
-                      className={`folder-item ${selectedFolder === folder ? 'selected' : ''}`}
-                      onClick={() => handleFolderSelect(folder)}
+                      key={folder.id}
+                      className={`folder-item ${selectedFolder === folder.name ? 'selected' : ''}`}
+                      onClick={() => handleFolderSelect(folder.name)}
                       style={{
                         '--folder-color': theme.primary,
                         '--folder-bg': theme.secondary,
                         '--folder-border': theme.border
                       }}
                     >
-                      <img 
-                        src="/icons/folder.svg" 
-                        alt="Folder" 
-                        className="folder-svg-icon themed-folder-icon" 
-                        style={{ filter: iconFilter }}
-                      />
-                      {folder}
-                      {selectedFolder === folder && <span className="selected-indicator">✓</span>}
+                      <div className="folder-item-main">
+                        <img 
+                          src="/icons/folder.svg" 
+                          alt="Folder" 
+                          className="folder-svg-icon themed-folder-icon" 
+                          style={{ filter: iconFilter }}
+                        />
+                        <span className="folder-name">{folder.name}</span>
+                        {selectedFolder === folder.name && <span className="selected-indicator">✓</span>}
+                      </div>
+                      <button 
+                        className="edit-folder-btn" 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onEditFolder(folder);
+                          setShowFolderDropdown(false);
+                        }}
+                        title={`Edit "${folder.name}" folder`}
+                      >
+                        <img src="/icons/edit.svg" alt="Edit" className="edit-folder-icon" />
+                      </button>
                     </div>
                   );
                 })}

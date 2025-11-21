@@ -12,8 +12,12 @@ const EditModal = ({ note, isOpen, onClose, onSave, folders }) => {
   useEffect(() => {
     if (note) {
       setTitle(note.title || '');
-      setText(note.text || '');
+      setText(note.content || '');
       setFolder(note.folder || '');
+    } else {
+      setTitle('');
+      setText('');
+      setFolder('');
     }
   }, [note]);
 
@@ -22,9 +26,9 @@ const EditModal = ({ note, isOpen, onClose, onSave, folders }) => {
       onSave({
         ...note,
         title: title.trim() || 'Untitled Note',
-        text: text.trim(),
+        content: text.trim(), // Changed from 'text' to 'content'
         folder: folder || 'General',
-        updatedAt: new Date().toISOString()
+        updated_at: new Date().toISOString() // Changed from 'updatedAt' to 'updated_at'
       });
       onClose();
     }
