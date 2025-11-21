@@ -8,7 +8,6 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.2));
-  border-left: 4px solid var(--theme-primary, #3498db);
   border-radius: 8px;
   box-shadow: 0 2px 8px var(--theme-shadow, rgba(0, 0, 0, 0.1));
   transition: all 0.2s ease;
@@ -99,11 +98,13 @@
 }
 
 .delete-btn-list {
-  background-color: #e74c3c;
+  background-color: var(--theme-accent, #c0392b);
+  opacity: 0.8;
 }
 
 .delete-btn-list:hover {
-  background-color: #c0392b;
+  background-color: var(--theme-accent, #c0392b);
+  opacity: 1;
 }
 
 .action-icon-list {

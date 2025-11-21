@@ -5,19 +5,7 @@
   padding: 1.5rem;
   margin-bottom: 1rem;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
-  border: 1px solid var(--theme-border, #e0e0e0);
-  position: relative;
-  overflow: hidden;
-}
-
-.notecard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--theme-gradient, linear-gradient(135deg, #3498db 0%, #2980b9 100%));
+  border: 6px solid var(--theme-border, #e0e0e0);
 }
 
 .notecard:hover {
@@ -91,11 +79,13 @@
 }
 
 .delete-btn {
-  background-color: #e74c3c;
+  background-color: var(--theme-accent, #c0392b);
+  opacity: 0.8;
 }
 
 .delete-btn:hover {
-  background-color: #c0392b;
+  background-color: var(--theme-accent, #c0392b);
+  opacity: 1;
 }
 
 .action-icon {

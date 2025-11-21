@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import NoteCard from './notecard';
 import NoteList from './notelist';
+import EditModal from './EditModal';
 import '../styles/page.css';
 
-const Page = ({ viewMode, searchQuery, selectedFolder }) => {
+const Page = ({ viewMode, searchQuery, selectedFolder, folders, onCreateNote }) => {
   const [notes, setNotes] = useState([
     {
       id: 1,
@@ -31,9 +32,50 @@ const Page = ({ viewMode, searchQuery, selectedFolder }) => {
     }
   ]);
 
+  const [editingNote, setEditingNote] = useState(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+  // Handle create note request from parent
+  useEffect(() => {
+    if (onCreateNote) {
+      const newNote = {
+        id: Date.now(),
+        title: '',
+        text: '',
+        folder: selectedFolder || 'General',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      setEditingNote(newNote);
+      setIsEditModalOpen(true);
+    }
+  }, [onCreateNote, selectedFolder]);
+
   const handleEdit = (id) => {
-    console.log('Edit note with id:', id);
-    // TODO: Implement edit functionality
+    const noteToEdit = notes.find(note => note.id === id);
+    if (noteToEdit) {
+      setEditingNote(noteToEdit);
+      setIsEditModalOpen(true);
+    }
+  };
+
+  const handleSaveEdit = (updatedNote) => {
+    if (notes.find(note => note.id === updatedNote.id)) {
+      // Update existing note
+      setNotes(notes.map(note => 
+        note.id === updatedNote.id ? updatedNote : note
+      ));
+    } else {
+      // Add new note
+      setNotes(prevNotes => [...prevNotes, updatedNote]);
+    }
+    setEditingNote(null);
+    setIsEditModalOpen(false);
+  };
+
+  const handleCloseEdit = () => {
+    setEditingNote(null);
+    setIsEditModalOpen(false);
   };
 
   const handleDelete = (id) => {
@@ -128,6 +170,14 @@ const Page = ({ viewMode, searchQuery, selectedFolder }) => {
             )
           ))}
         </div>
+        
+        <EditModal
+          note={editingNote}
+          isOpen={isEditModalOpen}
+          onClose={handleCloseEdit}
+          onSave={handleSaveEdit}
+          folders={folders}
+        />
       </div>
     </div>
   );

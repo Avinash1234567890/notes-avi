@@ -3,7 +3,7 @@ import '../styles/navbar.css';
 import { getFolderTheme } from '../utils/themes';
 import { getColorFilter } from '../utils/colorFilters';
 
-const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, selectedFolder, setSelectedFolder, onCreateFolder }) => {
+const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, selectedFolder, setSelectedFolder, onCreateFolder, onCreateNote }) => {
   const [showFolderDropdown, setShowFolderDropdown] = useState(false);
 
   const handleSearchChange = (e) => {
@@ -11,8 +11,9 @@ const Navbar = ({ searchQuery, setSearchQuery, viewMode, setViewMode, folders, s
   };
 
   const handleNewNote = () => {
-    console.log('New note clicked');
-    // TODO: Implement new note functionality
+    if (onCreateNote) {
+      onCreateNote();
+    }
   };
 
   const handleFolderClick = () => {

@@ -9,6 +9,7 @@ function App() {
   const [viewMode, setViewMode] = useState('card'); // 'card' or 'list'
   const [selectedFolder, setSelectedFolder] = useState(null);
   const [folders, setFolders] = useState([]);
+  const [createNoteTrigger, setCreateNoteTrigger] = useState(0);
 
   // Initialize folders from existing notes (this would normally come from your data source)
   useEffect(() => {
@@ -29,6 +30,10 @@ function App() {
     }
   };
 
+  const handleCreateNote = () => {
+    setCreateNoteTrigger(prev => prev + 1);
+  };
+
   return (
     <div className="App">
       <Navbar 
@@ -40,11 +45,14 @@ function App() {
         selectedFolder={selectedFolder}
         setSelectedFolder={setSelectedFolder}
         onCreateFolder={handleCreateFolder}
+        onCreateNote={handleCreateNote}
       />
       <Page 
         viewMode={viewMode}
         searchQuery={searchQuery}
         selectedFolder={selectedFolder}
+        folders={folders}
+        onCreateNote={createNoteTrigger}
       />
     </div>
   );
