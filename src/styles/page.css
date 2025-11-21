@@ -10,11 +10,16 @@
   padding: 0 2rem;
 }
 
-.notes-grid {
+.notes-container.card-view {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 2rem;
   align-items: start;
+}
+
+.notes-container.list-view {
+  display: flex;
+  flex-direction: column;
 }
 
 .empty-state {
@@ -40,7 +45,7 @@
     padding: 0 1rem;
   }
   
-  .notes-grid {
+  .notes-container.card-view {
     grid-template-columns: 1fr;
     gap: 1rem;
   }

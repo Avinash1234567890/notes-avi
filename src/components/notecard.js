@@ -1,21 +1,48 @@
 import React from 'react';
 import '../styles/notecard.css';
 
-const NoteCard = ({ title, content, date, onEdit, onDelete }) => {
+const NoteCard = ({ title, text, folder, createdAt, updatedAt, onEdit, onDelete }) => {
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+      month: 'short', 
+      day: 'numeric', 
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
   return (
     <div className="notecard">
       <div className="notecard-header">
-        <h3 className="notecard-title">{title || 'Untitled Note'}</h3>
+        <div className="notecard-title-section">
+          <h3 className="notecard-title">{title || 'Untitled Note'}</h3>
+          <span className="notecard-folder">{folder || 'General'}</span>
+        </div>
         <div className="notecard-actions">
-          <button className="edit-btn" onClick={onEdit}>Edit</button>
-          <button className="delete-btn" onClick={onDelete}>Delete</button>
+          <button className="action-btn edit-btn" onClick={onEdit} title="Edit Note">
+            <img src="/icons/edit.svg" alt="Edit" className="action-icon" />
+          </button>
+          <button className="action-btn delete-btn" onClick={onDelete} title="Delete Note">
+            <img src="/icons/delete.svg" alt="Delete" className="action-icon" />
+          </button>
         </div>
       </div>
       <div className="notecard-content">
-        <p>{content || 'No content yet...'}</p>
+        <p>{text || 'No content yet...'}</p>
       </div>
       <div className="notecard-footer">
-        <span className="notecard-date">{date}</span>
+        <div className="notecard-dates">
+          <div className="date-item">
+            <span className="date-label">Created:</span>
+            <span className="date-value">{formatDate(createdAt)}</span>
+          </div>
+          <div className="date-item">
+            <span className="date-label">Updated:</span>
+            <span className="date-value">{formatDate(updatedAt)}</span>
+          </div>
+        </div>
       </div>
     </div>
   );

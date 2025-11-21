@@ -1,0 +1,145 @@
+.note-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.note-list-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.note-list-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 1.5rem;
+}
+
+.note-list-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #2c3e50;
+  min-width: 200px;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-list-folder {
+  flex-shrink: 0;
+}
+
+.folder-badge-list {
+  background-color: #e8f4fd;
+  color: #2980b9;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid #d4e9f7;
+}
+
+.note-list-date {
+  margin-left: auto;
+  color: #7f8c8d;
+  font-size: 0.875rem;
+  font-weight: 400;
+  min-width: 100px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.note-list-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.action-btn-list {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.action-btn-list:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn-list:active {
+  transform: translateY(0);
+}
+
+.edit-btn-list {
+  background-color: #3498db;
+}
+
+.edit-btn-list:hover {
+  background-color: #2980b9;
+}
+
+.delete-btn-list {
+  background-color: #e74c3c;
+}
+
+.delete-btn-list:hover {
+  background-color: #c0392b;
+}
+
+.action-icon-list {
+  width: 14px;
+  height: 14px;
+  filter: brightness(0) invert(1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .note-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  
+  .note-list-content {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .note-list-title {
+    min-width: unset;
+    width: 100%;
+  }
+  
+  .note-list-date {
+    margin-left: 0;
+    text-align: left;
+    min-width: unset;
+  }
+  
+  .note-list-actions {
+    align-self: flex-end;
+    margin-left: 0;
+  }
+}
