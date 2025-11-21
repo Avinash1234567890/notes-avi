@@ -238,6 +238,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+  color: var(--folder-color, #2c3e50);
+  font-weight: 500;
 }
 
 .folder-icon {

@@ -83,6 +83,10 @@ const Page = ({ notes, viewMode, searchQuery, selectedFolder, folders, onUpdateN
     return new Date(b.updated_at) - new Date(a.updated_at);
   });
 
+  const getFolderByName = (folderName) => {
+    return folders.find(f => f.name === folderName) || folders.find(f => f.name === 'General') || {};
+  };
+
   if (sortedNotes.length === 0) {
     return (
       <div className="page">
@@ -107,31 +111,26 @@ const Page = ({ notes, viewMode, searchQuery, selectedFolder, folders, onUpdateN
     <div className="page">
       <div className="page-container">
         <div className={`notes-container ${viewMode === 'list' ? 'list-view' : 'card-view'}`}>
-          {sortedNotes.map(note => (
-            viewMode === 'card' ? (
+          {sortedNotes.map(note => {
+            const folderObj = getFolderByName(note.folder);
+            return viewMode === 'card' ? (
               <NoteCard
                 key={note.id}
-                title={note.title}
-                text={note.content}
-                folder={note.folder}
-                createdAt={note.created_at}
-                updatedAt={note.updated_at}
+                note={note}
+                folder={folderObj}
                 onEdit={() => handleEdit(note.id)}
                 onDelete={() => handleDelete(note.id)}
               />
             ) : (
               <NoteList
                 key={note.id}
-                title={note.title}
-                text={note.content}
-                folder={note.folder}
-                createdAt={note.created_at}
-                updatedAt={note.updated_at}
+                note={note}
+                folder={folderObj}
                 onEdit={() => handleEdit(note.id)}
                 onDelete={() => handleDelete(note.id)}
               />
-            )
-          ))}
+            );
+          })}
         </div>
         
         <EditModal

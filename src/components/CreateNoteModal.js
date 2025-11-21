@@ -73,7 +73,9 @@ const CreateNoteModal = ({ isOpen, onClose, onSave, folders }) => {
 
   if (!isOpen) return null;
 
-  const currentFolderTheme = getFolderTheme(folder);
+  // Find the full folder object based on the name
+  const currentFolderObject = folders.find(f => f.name === folder) || folders.find(f => f.name === 'General') || {};
+  const currentFolderTheme = getFolderTheme(currentFolderObject);
   const folderIconFilter = getColorFilter(currentFolderTheme.primary);
 
   return (
@@ -105,9 +107,9 @@ const CreateNoteModal = ({ isOpen, onClose, onSave, folders }) => {
                 const iconFilter = getColorFilter(theme.primary);
                 return (
                   <div 
-                    key={f} 
+                    key={f.id} 
                     className="custom-dropdown-item" 
-                    onClick={() => handleFolderSelect(f)}
+                    onClick={() => handleFolderSelect(f.name)}
                   >
                     <img 
                       src="/icons/folder.svg" 
@@ -115,7 +117,7 @@ const CreateNoteModal = ({ isOpen, onClose, onSave, folders }) => {
                       className="folder-svg-icon" 
                       style={{ filter: iconFilter }}
                     />
-                    {f}
+                    {f.name}
                   </div>
                 );
               })}
